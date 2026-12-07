@@ -1,0 +1,49 @@
+{
+    "manifest_version": 3,
+    "name": "GitHub Submission Auto-Push",
+    "version": "1.1.0",
+    "description": "Pushes accepted coding submissions to GitHub across Chrome, Brave, Edge, and Firefox.",
+    "permissions": [
+        "storage",
+        "notifications"
+    ],
+    "host_permissions": [
+        "https://leetcode.com/*",
+        "https://codeforces.com/*",
+        "https://www.geeksforgeeks.org/*",
+        "https://practice.geeksforgeeks.org/*",
+        "https://www.codechef.com/*",
+        "https://www.hackerrank.com/*",
+        "https://api.github.com/*"
+    ],
+    "options_page": "options.html",
+    "background": {
+        "service_worker": "background.js",
+        "scripts": [
+            "background.js"
+        ]
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://leetcode.com/problems/*",
+                "https://codeforces.com/contest/*/problem/*",
+                "https://codeforces.com/problemset/problem/*",
+                "https://www.geeksforgeeks.org/problems/*",
+                "https://practice.geeksforgeeks.org/problems/*",
+                "https://www.codechef.com/problems/*",
+                "https://www.codechef.com/*/problems/*",
+                "https://www.hackerrank.com/challenges/*/problem*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "github-submit-sync@example.com"
+        }
+    }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>GitHub Submission Auto-Push Settings</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 460px;
+            margin: 40px auto;
+            padding: 0 16px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+
+        #status {
+            margin-top: 12px;
+            color: #15803d;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>GitHub Auto-Push Settings</h2>
+
+    <label for="token">Fine-Grained Personal Access Token (Contents: Read & Write)</label>
+    <input id="token" type="password" placeholder="github_pat_..." />
+
+    <label for="owner">GitHub Username / Org</label>
+    <input id="owner" type="text" placeholder="your-username" />
+
+    <label for="repo">Repository Name</label>
+    <input id="repo" type="text" placeholder="coding-practice" />
+
+    <label for="branch">Branch</label>
+    <input id="branch" type="text" value="main" />
+
+    <button id="save">Save Settings</button>
+    <div id="status"></div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
